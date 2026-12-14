@@ -22,7 +22,7 @@ Deno.serve(async (request) => {
 {"name":"short project name","description":"one sentence outcome","color":"coral|violet|mint","notes":"useful Markdown brief with Goals, Scope, Success criteria, Risks, and assumptions","phases":[{"name":"phase","startOffset":0,"durationDays":7}],"tasks":[{"title":"action-oriented task","description":"clear outcome","phaseIndex":0,"priority":"Low|Medium|High","assignee":"JD|AM|SK","tag":"short category"}]}
 Create 4-6 readiness phases and 8-14 useful readiness tasks. Use readiness workstream names as task tags. startOffset and durationDays are integers relative to today. Keep all work inside the requested horizon. Do not include markdown fences around JSON.`
 
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: `${systemPrompt}\n\nUser request: ${String(prompt).trim()}` }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.35 } }),
     })
