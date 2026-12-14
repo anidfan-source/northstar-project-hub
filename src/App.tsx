@@ -783,7 +783,17 @@ function App() {
     );
     setAiBusy(false);
     if (error) {
-      setAiError(error.message);
+      let message = error.message;
+      const context = (error as { context?: Response }).context;
+      if (context) {
+        try {
+          const payload = await context.clone().json();
+          if (payload?.error) message = String(payload.error);
+        } catch {
+          // Keep the Supabase error when the response is not JSON.
+        }
+      }
+      setAiError(message);
       return;
     }
     if (data?.error) {
